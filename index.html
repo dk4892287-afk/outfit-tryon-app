@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+  <title>Outfit Try-On Website</title>
+
+  <style>
+    body {
+      text-align: center;
+      font-family: Arial;
+      background-color: lightpink;
+    }
+
+    h1 {
+      color: darkred;
+    }
+
+    input {
+      margin-top: 20px;
+    }
+
+    button {
+      padding: 10px 20px;
+      font-size: 18px;
+      margin-top: 15px;
+      background-color: red;
+      color: white;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+    }
+
+    img {
+      margin-top: 20px;
+      width: 250px;
+      border-radius: 10px;
+    }
+  </style>
+
+</head>
+
+<body>
+
+  <h1>Outfit Try-On 😎</h1>
+
+  <input type="file" id="upload">
+
+  <br>
+
+  <button onclick="changeOutfit()">Change Outfit</button>
+
+  <br>
+
+  <img id="photo">
+
+  <script>
+    let uploadedImage;
+
+    document.getElementById("upload").addEventListener("change", function(event) {
+      let file = event.target.files[0];
+      if (file) {
+        uploadedImage = URL.createObjectURL(file);
+        document.getElementById("photo").src = uploadedImage;
+      }
+    });
+
+    function changeOutfit() {
+      let outfits = [
+        "https://i.imgur.com/3GvwNBf.png",
+        "https://i.imgur.com/9XqQZ5R.png",
+        "https://i.imgur.com/Qk7Z6kC.png"
+      ];
+
+      let random = Math.floor(Math.random() * outfits.length);
+
+      document.getElementById("photo").src = outfits[random];
+    }
+  </script>
+
+</body>
+
+</html>
